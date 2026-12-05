@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Counter, EventsList, Rotator, ScheduleTable } from './components.jsx'
-import { initialsOf, programmeDetails, scheduleNote } from './data.js'
+import { initialsOf, programmeDetails, registrationFormUrl, scheduleNote } from './data.js'
 import logo from './assets/logo.png'
 
 const Subpage = ({ eyebrow, title, lead, bg = 'paper', children }) => (
@@ -150,7 +151,7 @@ const articles = [
   ['Student Journal Submissions', 'Kathmandu University Students', 'Peer-reviewed interdisciplinary manuscripts welcoming perspectives across science, engineering, law, management, arts, education, and medicine.'],
 ]
 
-export const Home = ({ onJoin }) => (
+export const Home = () => (
   <>
     {/* 1. Hero Section */}
     <section id="home" className="hero-section">
@@ -174,9 +175,9 @@ export const Home = ({ onJoin }) => (
               <strong>Daily Window:</strong> 18:45 – 21:45 NPT (UTC+05:45) · 07:00 – 10:00 CST (UTC−06:00)
             </p>
             <div className="hero-actions">
-              <button className="btn btn-teal btn-lg" onClick={onJoin}>
+              <a className="btn btn-teal btn-lg" href={registrationFormUrl} target="_blank" rel="noreferrer">
                 Register Now
-              </button>
+              </a>
               <a className="btn btn-outline-teal btn-lg" href="#schedule">
                 Program Schedule
               </a>
@@ -433,9 +434,9 @@ export const Home = ({ onJoin }) => (
             Kathmandu University as well as partner academic communities.
           </p>
           <div className="registration-actions">
-            <button className="btn btn-teal btn-lg" onClick={onJoin}>
+            <a className="btn btn-teal btn-lg" href={registrationFormUrl} target="_blank" rel="noreferrer">
               Register for Winter School
-            </button>
+            </a>
             <a className="btn btn-outline-teal btn-lg" href="mailto:ief@ku.edu.np?subject=Winter%20School%202027%20Inquiry">
               Email Organising Team
             </a>
@@ -631,23 +632,62 @@ export const Members = () => (
   </Subpage>
 )
 
-export const Contact = () => (
-  <Subpage
-    eyebrow="Get in Touch"
-    title="Contact the Organising Team"
-    lead="Kathmandu University, Dhulikhel, Kavrepalanchok, Nepal · ief@ku.edu.np"
-  >
-    <form className="form-card reveal-scale" action="mailto:ief@ku.edu.np" method="post" encType="text/plain">
-      <div className="form-grid">
-        <input className="reveal" name="name" placeholder="Full Name" required />
-        <input className="reveal" name="email" type="email" placeholder="Email Address" required />
-        <textarea className="reveal" name="message" rows="5" placeholder="Your inquiry regarding International Winter School 2027 or IEF" required />
-        <div className="reveal">
-          <button className="btn btn-teal btn-lg" type="submit">
-            Send Message
-          </button>
-        </div>
+export const Contact = () => {
+  const [sent, setSent] = useState(false)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.target))
+    const subject = encodeURIComponent(`IEF Winter School 2027 Inquiry from ${f.name}`)
+    const body = encodeURIComponent(`Name: ${f.name}\nEmail: ${f.email}\n\nMessage:\n${f.message}`)
+    window.location.href = `mailto:ief@ku.edu.np?subject=${subject}&body=${body}`
+    setSent(true)
+  }
+
+  return (
+    <Subpage
+      eyebrow="Get in Touch"
+      title="Contact the Organising Team"
+      lead="Kathmandu University, Dhulikhel, Kavrepalanchok, Nepal · ief@ku.edu.np"
+    >
+      <div className="form-card reveal-scale">
+        {sent ? (
+          <div className="done-box">
+            <div className="tick">✓</div>
+            <h2>Email Draft Prepared</h2>
+            <p className="text-secondary">
+              Your mail client should open with a pre-filled message to <strong>ief@ku.edu.np</strong>. If it did not
+              open automatically, please email{' '}
+              <a className="editorial-link" href="mailto:ief@ku.edu.np">
+                ief@ku.edu.np
+              </a>{' '}
+              directly.
+            </p>
+            <button className="btn btn-outline-teal" style={{ marginTop: '1rem' }} onClick={() => setSent(false)}>
+              Send Another Message
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <div className="form-grid">
+              <input className="reveal" name="name" placeholder="Full Name" required />
+              <input className="reveal" name="email" type="email" placeholder="Email Address" required />
+              <textarea
+                className="reveal"
+                name="message"
+                rows="5"
+                placeholder="Your inquiry regarding International Winter School 2027 or IEF"
+                required
+              />
+              <div className="reveal">
+                <button className="btn btn-teal btn-lg" type="submit">
+                  Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
       </div>
-    </form>
-  </Subpage>
-)
+    </Subpage>
+  )
+}

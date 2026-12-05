@@ -1,3 +1,6 @@
+/* ---------- Registration Google Form URL (replace with your live Google Form link) ---------- */
+export const registrationFormUrl = 'https://forms.google.com/'
+
 /* ---------- Programme details & tentative schedule (from Winter School 2027 PDF) ---------- */
 export const programmeDetails = [
   ['Programme', 'International Winter School 2027'],

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Home, About, Schools, Events, Journal, Projects, Members, Contact } from './pages.jsx'
-import { JoinModal } from './components.jsx'
+import { registrationFormUrl } from './data.js'
 import logo from './assets/logo.png'
 
 const navSections = [
@@ -15,7 +15,6 @@ const navSections = [
 export default function App() {
   const { pathname, hash } = useLocation()
   const navigate = useNavigate()
-  const [join, setJoin] = useState(false)
   const [menuPath, setMenuPath] = useState(null)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -45,23 +44,27 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Scroll-spy for active section highlight on Home
+  // Accurate scroll-spy for active section highlight on Home
   useEffect(() => {
     if (pathname !== '/') return
     const ids = navSections.map(([id]) => id)
-    const sectionIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id)
-        })
-      },
-      { threshold: 0.25, rootMargin: '-80px 0px -45% 0px' }
-    )
-    ids.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) sectionIo.observe(el)
-    })
-    return () => sectionIo.disconnect()
+    const updateActive = () => {
+      if (window.scrollY < 100) {
+        setActiveSection('home')
+        return
+      }
+      let current = 'home'
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 140) {
+          current = id
+        }
+      }
+      setActiveSection(current)
+    }
+    updateActive()
+    window.addEventListener('scroll', updateActive, { passive: true })
+    return () => window.removeEventListener('scroll', updateActive)
   }, [pathname])
 
   // Bi-directional staggered & directional scroll-triggered reveal (animates on scroll down and scroll up)
@@ -152,22 +155,22 @@ export default function App() {
                 {label}
               </a>
             ))}
-            <button
+            <a
               className="btn btn-teal nav-cta"
-              onClick={() => {
-                setMenuPath(null)
-                setJoin(true)
-              }}
+              href={registrationFormUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMenuPath(null)}
             >
               Register Now
-            </button>
+            </a>
           </nav>
         </div>
       </header>
 
       <main>
         <Routes>
-          <Route path="/" element={<Home onJoin={() => setJoin(true)} />} />
+          <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />
           <Route path="/schools" element={<Schools />} />
@@ -193,8 +196,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <JoinModal open={join} onClose={() => setJoin(false)} />
     </>
   )
 }
