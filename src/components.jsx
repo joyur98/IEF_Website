@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { events, schools, winterSchoolSchedule } from './data.js'
+import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth'
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { auth, db, googleProvider } from './firebase.js'
+import { registrationFormUrl, winterSchoolSchedule } from './data.js'
 
 /* ---------- Rotating Word ---------- */
 export function Rotator({ words }) {
@@ -51,14 +54,6 @@ export function Counter({ to, suffix = '' }) {
   )
 }
 
-const statusOf = (e, now) => {
-  const s = new Date(e.start)
-  const f = new Date(e.end + 'T23:59:59')
-  if (now < s) return ['Upcoming', 0]
-  if (now > f) return ['Completed', 100]
-  return ['Ongoing', Math.round(((now - s) / (f - s)) * 100)]
-}
-
 /* ---------- Reusable Schedule Table with Day Filter ---------- */
 export function ScheduleTable() {
   const [selectedDay, setSelectedDay] = useState('ALL')
@@ -99,7 +94,7 @@ export function ScheduleTable() {
             <tr>
               <th>Day</th>
               <th>NPT (UTC+05:45)</th>
-              <th>Mexico Time (CST)</th>
+              <th>Mexico Time (CST, previous day)</th>
               <th>Session</th>
               <th>Lead</th>
             </tr>
@@ -109,13 +104,7 @@ export function ScheduleTable() {
               dayBlock.rows.map((row, idx) => (
                 <tr
                   key={`${dayBlock.day}-${idx}`}
-                  className={[
-                    'reveal',
-                    idx === 0 ? 'day-start' : '',
-                    row.isBreak ? 'break-row' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
+                  className={[idx === 0 ? 'day-start' : '', row.isBreak ? 'break-row' : ''].filter(Boolean).join(' ')}
                 >
                   {idx === 0 && (
                     <td className="day-cell" rowSpan={dayBlock.rows.length}>
@@ -126,7 +115,7 @@ export function ScheduleTable() {
                   <td className="time-cell">{row.npt}</td>
                   <td className="time-cell">{row.cst}</td>
                   <td>{row.session}</td>
-                  <td className={!row.lead ? 'lead-muted' : ''}>{row.lead || '—'}</td>
+                  <td className={!row.lead ? 'lead-muted' : ''}>{row.lead || '-'}</td>
                 </tr>
               ))
             )}
@@ -137,47 +126,16 @@ export function ScheduleTable() {
   )
 }
 
-/* ---------- Events list (status computed from today's date) ---------- */
-export function EventsList({ limit, filterable }) {
-  const [tab, setTab] = useState('All')
-  const now = new Date()
-  const order = { Ongoing: 0, Upcoming: 1, Completed: 2 }
-  let list = events
-    .map((e) => ({ ...e, st: statusOf(e, now) }))
-    .sort((a, b) => order[a.st[0]] - order[b.st[0]] || new Date(a.start) - new Date(b.start))
-
-  if (tab !== 'All') list = list.filter((e) => e.st[0] === tab)
-  if (limit) list = list.slice(0, limit)
-
-  return (
-    <>
-      {filterable && (
-        <div className="tabs reveal">
-          {['All', 'Ongoing', 'Upcoming', 'Completed'].map((t) => (
-            <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>
-              {t}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="lecture-grid">
-        {list.map((e) => (
-          <article className="event-card reveal" key={e.title}>
-            <span className={'event-badge ' + e.st[0].toLowerCase()}>{e.st[0]}</span>
-            <p className="eyebrow" style={{ marginBottom: '0.4rem' }}>{e.label}</p>
-            <h3 style={{ fontWeight: 400, fontSize: '1.3rem', marginBottom: '0.5rem' }}>{e.title}</h3>
-            <p className="text-secondary" style={{ marginBottom: 0 }}>{e.text}</p>
-          </article>
-        ))}
-        {!list.length && <p className="text-secondary">No events in this category.</p>}
-      </div>
-    </>
-  )
-}
-
-/* ---------- Winter School Application / Registration Modal ---------- */
+/* ---------- Login-Gated Winter School Registration Modal (Google Sign-In -> Firestore -> Form Link) ---------- */
 export function JoinModal({ open, onClose }) {
-  const [done, setDone] = useState(false)
+  const [user, setUser] = useState(null)
+  const [authError, setAuthError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (u) => setUser(u))
+    return () => unsub()
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -191,21 +149,33 @@ export function JoinModal({ open, onClose }) {
   }, [open, onClose])
 
   useEffect(() => {
-    if (!open) setTimeout(() => setDone(false), 300)
+    if (!open) {
+      setTimeout(() => setAuthError(''), 300)
+    }
   }, [open])
 
   if (!open) return null
 
-  const submit = (e) => {
-    e.preventDefault()
-    const f = Object.fromEntries(new FormData(e.target))
-    const body = Object.entries(f)
-      .map(([k, v]) => `${k}: ${v}`)
-      .join('\n')
-    window.location.href = `mailto:ief@ku.edu.np?subject=${encodeURIComponent(
-      'International Winter School 2027 — Participant Registration'
-    )}&body=${encodeURIComponent(body)}`
-    setDone(true)
+  const handleGoogleSignIn = async () => {
+    setAuthError('')
+    setBusy(true)
+    try {
+      const cred = await signInWithPopup(auth, googleProvider)
+      await setDoc(
+        doc(db, 'registrations', cred.user.uid),
+        {
+          uid: cred.user.uid,
+          name: cred.user.displayName || '',
+          email: cred.user.email || '',
+          signedInAt: serverTimestamp(),
+        },
+        { merge: true }
+      )
+    } catch (err) {
+      setAuthError(err.message.replace('Firebase: ', ''))
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -220,49 +190,60 @@ export function JoinModal({ open, onClose }) {
         <button className="modal-close" onClick={onClose} aria-label="Close">
           ×
         </button>
-        {done ? (
-          <div className="done-box">
-            <div className="tick">✓</div>
-            <h2>Registration prepared</h2>
-            <p className="text-secondary">
-              Please send the email that opened in your mail client to submit your Winter School 2027 registration to{' '}
-              <strong>ief@ku.edu.np</strong>.
+
+        {!user ? (
+          <div>
+            <p className="eyebrow" style={{ marginBottom: '0.4rem' }}>Step 1 of 2 · Google Sign-In</p>
+            <h2>Sign in to Register</h2>
+            <p className="text-secondary" style={{ marginBottom: '1.25rem' }}>
+              Sign in with your Google account to unlock the International Winter School 2027 application form.
             </p>
-            <button className="btn btn-teal" style={{ marginTop: '1rem' }} onClick={onClose}>
-              Close
+
+            {authError && <p className="auth-error">{authError}</p>}
+
+            <button
+              type="button"
+              className="btn btn-teal btn-lg"
+              style={{ width: '100%' }}
+              onClick={handleGoogleSignIn}
+              disabled={busy}
+            >
+              {busy ? 'Signing in...' : 'Continue with Google'}
             </button>
           </div>
         ) : (
-          <form className="form-grid" onSubmit={submit}>
-            <p className="eyebrow" style={{ marginBottom: 0 }}>11–15 January 2027 · Online</p>
-            <h2>Register for the Winter School</h2>
-            <p className="text-secondary" style={{ marginBottom: '0.5rem' }}>
-              Open to undergraduate, graduate, and postgraduate students across all seven schools of Kathmandu University
-              and partner institutions.
+          <div className="done-box">
+            <div className="auth-user-bar">
+              <span>
+                Signed in as <strong>{user.displayName || user.email}</strong>
+              </span>
+              <button
+                type="button"
+                className="editorial-link"
+                style={{ background: 'none', border: 0, cursor: 'pointer', padding: 0 }}
+                onClick={() => signOut(auth)}
+              >
+                Sign out
+              </button>
+            </div>
+            <div className="tick">✓</div>
+            <p className="eyebrow" style={{ justifyContent: 'center', marginBottom: '0.4rem' }}>
+              Step 2 of 2 · Application Form
             </p>
-            <input name="name" placeholder="Full name" required autoFocus />
-            <input name="email" type="email" placeholder="Email address" required />
-            <input name="phone" placeholder="Phone number (optional)" />
-            <select name="school" required defaultValue="">
-              <option value="" disabled>
-                Select your school / affiliation
-              </option>
-              {schools.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-            <input name="program" placeholder="Programme and year of study" required />
-            <textarea
-              name="motivation"
-              rows="3"
-              placeholder="Interdisciplinary interest in the 2027 theme (Tackling Cancer Through Interdisciplinary Lenses)"
-            />
-            <button className="btn btn-teal btn-lg" type="submit">
-              Submit Registration
-            </button>
-          </form>
+            <h2>You&apos;re Signed In</h2>
+            <p className="text-secondary" style={{ marginBottom: '1.25rem' }}>
+              Your account has been verified. Click below to open the Winter School 2027 application form.
+            </p>
+            <a
+              className="btn btn-teal btn-lg"
+              href={registrationFormUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ width: '100%' }}
+            >
+              Open Application Form
+            </a>
+          </div>
         )}
       </div>
     </div>
