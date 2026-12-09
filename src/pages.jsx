@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Counter, Rotator, ScheduleTable } from './components.jsx'
+import { Counter, InstituteLogo, Rotator, ScheduleTable } from './components.jsx'
+import { institutes } from './data.js'
 import logo from './assets/logo.png'
 import oscarPhoto from './assets/oscar_eduardo.jpeg'
 import balPhoto from './assets/bal_chandra.jpeg'
@@ -132,11 +133,11 @@ export const Home = ({ onJoin }) => (
                     <small>Kathmandu University · Organiser</small>
                   </span>
                 </Link>
-                <a className="partner-button" href="#about">
-                  <span className="partner-monogram">IPN</span>
+                <a className="partner-button" href={institutes.ipn.url} target="_blank" rel="noreferrer">
+                  <InstituteLogo inst={institutes.ipn} />
                   <span>
-                    Laboratory of Systems for Diagnosis and Treatment of Cancer (LSDTC)
-                    <small>Instituto Politécnico Nacional, Mexico</small>
+                    {institutes.ipn.name}
+                    <small>{institutes.ipn.sub}</small>
                   </span>
                 </a>
               </div>
@@ -145,18 +146,18 @@ export const Home = ({ onJoin }) => (
             <aside className="organizer-panel">
               <p className="eyebrow">Academic Partner</p>
               <div className="partner-stack">
-                <a className="partner-button" href="#about">
-                  <span className="partner-monogram">EWB</span>
+                <a className="partner-button" href={institutes.ewb.url} target="_blank" rel="noreferrer">
+                  <InstituteLogo inst={institutes.ewb} />
                   <span>
-                    Engineers Without Borders (EWB)
-                    <small>Academic Partner</small>
+                    {institutes.ewb.name}
+                    <small>{institutes.ewb.sub}</small>
                   </span>
                 </a>
-                <a className="partner-button" href="#about">
-                  <span className="partner-monogram">KU</span>
+                <a className="partner-button" href={institutes.unesco.url} target="_blank" rel="noreferrer">
+                  <InstituteLogo inst={institutes.unesco} />
                   <span>
-                    UNESCO Chair in Teacher Education
-                    <small>School of Education, Kathmandu University</small>
+                    {institutes.unesco.name}
+                    <small>{institutes.unesco.sub}</small>
                   </span>
                 </a>
               </div>
@@ -227,12 +228,11 @@ export const Home = ({ onJoin }) => (
       </div>
     </section>
 
-    {/* 4. Keynote Speakers & Course Instructors */}
+    {/* 4. Academic Lineup */}
     <section id="people" className="section bg-white">
       <div className="container">
         <div className="people-intro reveal">
-          <p className="eyebrow">Academic Lineup</p>
-          <h2 className="section-title">Keynote Speakers &amp; Course Instructors</h2>
+          <h2 className="section-title">Academic Lineup</h2>
         </div>
 
         <div className="people-grid-2">
@@ -241,14 +241,12 @@ export const Home = ({ onJoin }) => (
               <img src={balPhoto} alt="Prof. Dr. Bal Chandra Luitel" style={{ objectPosition: '50% 25%' }} />
             </div>
             <h4>Prof. Dr. Bal Chandra Luitel</h4>
-            <p className="person-role">Keynote Speaker &amp; Course Instructor</p>
           </article>
           <article className="person-card reveal-scale">
             <div className="person-avatar">
               <img src={oscarPhoto} alt="Prof. Dr. Oscar Eduardo Cigarroa Mayorga" style={{ objectPosition: '50% 30%' }} />
             </div>
             <h4>Prof. Dr. Oscar Eduardo Cigarroa Mayorga</h4>
-            <p className="person-role">Keynote Speaker &amp; Course Instructor</p>
           </article>
         </div>
       </div>

@@ -9,7 +9,7 @@ const navSections = [
   ['home', 'Home'],
   ['about', 'About'],
   ['schedule', 'Schedule'],
-  ['people', 'Speakers & Instructors'],
+  ['people', 'Academic Lineup'],
   ['post-school', 'Post School'],
 ]
 

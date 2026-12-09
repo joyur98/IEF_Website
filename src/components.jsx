@@ -4,6 +4,20 @@ import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db, googleProvider } from './firebase.js'
 import { registrationFormUrl, winterSchoolSchedule } from './data.js'
 
+/* ---------- Institute logo (falls back to a monogram if the image file is missing) ---------- */
+export function InstituteLogo({ inst }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <span className="partner-monogram">{inst.short}</span>
+  return (
+    <img
+      className="partner-logo contain"
+      src={inst.logo}
+      alt={`${inst.short} logo`}
+      onError={() => setFailed(true)}
+    />
+  )
+}
+
 /* ---------- Rotating Word ---------- */
 export function Rotator({ words }) {
   const [i, setI] = useState(0)
@@ -104,7 +118,7 @@ export function ScheduleTable() {
               dayBlock.rows.map((row, idx) => (
                 <tr
                   key={`${dayBlock.day}-${idx}`}
-                  className={[idx === 0 ? 'day-start' : '', row.isBreak ? 'break-row' : ''].filter(Boolean).join(' ')}
+                  className={[idx === 0 ? 'day-start' : '', row.isBreak ? 'break-row' : '', row.isEvent ? 'event-row' : ''].filter(Boolean).join(' ')}
                 >
                   {idx === 0 && (
                     <td className="day-cell" rowSpan={dayBlock.rows.length}>

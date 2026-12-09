@@ -13,6 +13,7 @@ export const winterSchoolSchedule = [
       { npt: '08:00 – 09:00', cst: '20:15 – 21:15', session: 'Session 1: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
       { npt: '09:00 – 09:15', cst: '21:15 – 21:30', session: 'Short Break', lead: '', isBreak: true },
       { npt: '09:15 – 10:15', cst: '21:30 – 22:30', session: 'Session 2: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
+      { npt: '18:30 – 20:30', cst: '—', session: 'Bonfire Night (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
   {
@@ -24,6 +25,7 @@ export const winterSchoolSchedule = [
       { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Session 1: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
       { npt: '08:45 – 09:00', cst: '21:00 – 21:15', session: 'Short Break', lead: '', isBreak: true },
       { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Session 2: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
+      { npt: '14:00 – 17:00', cst: '—', session: 'Heritage Visit (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
   {
@@ -35,6 +37,7 @@ export const winterSchoolSchedule = [
       { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Session 1: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
       { npt: '08:45 – 09:00', cst: '21:00 – 21:15', session: 'Short Break', lead: '', isBreak: true },
       { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Session 2: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
+      { npt: '11:00 – 15:00', cst: '—', session: 'Hike (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
   {
@@ -46,6 +49,7 @@ export const winterSchoolSchedule = [
       { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Session 1: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
       { npt: '08:45 – 09:00', cst: '21:00 – 21:15', session: 'Short Break', lead: '', isBreak: true },
       { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Session 2: [Session title]', lead: '[Speaker - LSDTC, IPN]' },
+      { npt: '19:00 – 21:00', cst: '—', session: 'Acoustic Night (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
   {
@@ -60,3 +64,28 @@ export const winterSchoolSchedule = [
     ],
   },
 ]
+
+/* ---------- Institutes (logos live in /public/logos/, add the files named below) ---------- */
+export const institutes = {
+  ipn: {
+    short: 'IPN',
+    name: 'Laboratory of Systems for Diagnosis and Treatment of Cancer (LSDTC)',
+    sub: 'Instituto Politécnico Nacional, Mexico',
+    url: 'https://www.ipn.mx/',
+    logo: '/logos/ipn.png',
+  },
+  ewb: {
+    short: 'EWB',
+    name: 'Engineers Without Borders (EWB)',
+    sub: 'Academic Partner',
+    url: 'https://www.ewb-international.com/', // TODO: swap for the exact EWB chapter you are partnered with
+    logo: '/logos/ewb.png',
+  },
+  unesco: {
+    short: 'KU',
+    name: 'UNESCO Chair in Teacher Education',
+    sub: 'School of Education, Kathmandu University',
+    url: 'https://soed.ku.edu.np/unesco-chair',
+    logo: '/logos/unesco-chair.png',
+  },
+}

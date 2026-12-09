@@ -1567,3 +1567,20 @@ footer {
     transition: none;
   }
 }
+
+/* Institute logos: show the whole logo instead of cropping it into the circle */
+.partner-logo.contain {
+  object-fit: contain;
+  padding: 4px;
+  background: #fff;
+}
+
+/* In-person social events inside the schedule */
+.schedule-table tbody tr.event-row td {
+  background: #eef5ef;
+  font-weight: 600;
+}
+.schedule-table tbody tr.event-row td.day-cell {
+  background: revert;
+  font-weight: inherit;
+}
