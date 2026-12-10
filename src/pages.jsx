@@ -89,14 +89,14 @@ export const Home = ({ onJoin }) => (
                   'Economic',
                   'Scientific',
                   'Medical',
-                  'Legal & Ethical',
+                  'Legal & Environmental',
                   'Social',
                 ]}
               />{' '}
               Lenses
             </h1>
             <p className="hero-meta">
-              <strong>Dates:</strong> Monday, 11 January – Friday, 15 January 2027 · <strong>Mode:</strong> Hybrid (Platform TBD)
+              <strong>Dates:</strong> Monday, 11 January – Friday, 15 January 2027 · <strong>Mode:</strong> Hybrid
               <br />
               <strong>Daily Window:</strong> 07:00 – 10:00 NPT (UTC+05:45) · 19:15 – 22:15 CST (UTC−06:00, previous day)
             </p>
@@ -195,7 +195,7 @@ export const Home = ({ onJoin }) => (
             <p className="lead-copy reveal">
               The International Winter School 2027 brings together undergraduate, graduate, and postgraduate students
               across all cross border institutions with international researchers to address cancer through
-              scientific, technological, engineering, economic, legal, ethical, and social lenses.
+              scientific, technological, engineering, economic, legal, environmental, and social lenses.
             </p>
             <p className="text-secondary reveal">
               The five-day hybrid school launches a broader 2027 research track, continuing into four months of guided
