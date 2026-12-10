@@ -1698,3 +1698,10 @@ footer {
   .prog-session { padding: 1.4rem 1.25rem; }
   .prog-info { grid-template-columns: 1fr; }
 }
+
+/* Zoomed logo: fills the whole circle (crops the empty margin around it) */
+.partner-logo.contain.zoom {
+  object-fit: cover;
+  padding: 0;
+  transform: none;
+}

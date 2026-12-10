@@ -13,7 +13,7 @@ export function InstituteLogo({ inst }) {
   if (i >= files.length) return <span className="partner-monogram">{inst.short}</span>
   return (
     <img
-      className="partner-logo contain"
+      className={'partner-logo contain' + (inst.zoom ? ' zoom' : '')}
       src={files[i]}
       alt={`${inst.short} logo`}
       onError={() => setI(i + 1)}

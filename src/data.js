@@ -15,9 +15,9 @@ export const winterSchoolSchedule = [
       { npt: '07:00 – 07:15', cst: '19:15 – 19:30', session: 'Welcome Remarks', lead: 'Organising Team' },
       { npt: '07:15 – 07:45', cst: '19:30 – 20:00', session: 'Keynote Speech', lead: 'TBD' },
       { npt: '07:45 – 08:00', cst: '20:00 – 20:15', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '08:00 – 09:00', cst: '20:15 – 21:15', session: 'Lecture: Artificial Intelligence in Oncology: Transforming Cancer Detection and Diagnosis', lead: 'Dr. Oscar Eduardo Cigarroa Mayorga' },
+      { npt: '08:00 – 09:00', cst: '20:15 – 21:15', session: 'Lecture: Artificial Intelligence in Oncology: Transforming Cancer Detection and Diagnosis', lead: 'Prof. Dr. Oscar Eduardo Cigarroa Mayorga' },
       { npt: '09:00 – 09:15', cst: '21:15 – 21:30', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '09:15 – 10:15', cst: '21:30 – 22:30', session: 'Workshop: Exploring Artificial Intelligence through Medical Image Analysis', lead: 'Dr. Oscar Eduardo Cigarroa Mayorga' },
+      { npt: '09:15 – 10:15', cst: '21:30 – 22:30', session: 'Workshop: Exploring Artificial Intelligence through Medical Image Analysis', lead: 'Prof. Dr. Oscar Eduardo Cigarroa Mayorga' },
       { npt: '18:30 – 20:30', cst: '—', session: 'Bonfire Night (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
@@ -27,9 +27,9 @@ export const winterSchoolSchedule = [
     rows: [
       { npt: '07:00 – 07:30', cst: '19:15 – 19:45', session: 'Keynote Speech', lead: 'TBD' },
       { npt: '07:30 – 07:45', cst: '19:45 – 20:00', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Lecture: Functional Nanomaterials for Next-Generation Cancer Diagnostics', lead: 'Dr. Yazmín Mariela Hernández Rodríguez' },
+      { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Lecture: Functional Nanomaterials for Next-Generation Cancer Diagnostics', lead: 'Prof. Dr. Yazmín Mariela Hernández Rodríguez' },
       { npt: '08:45 – 09:00', cst: '21:00 – 21:15', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Workshop: Designing Nanobiosensors for Early Cancer Detection', lead: 'Dr. Yazmín Mariela Hernández Rodríguez' },
+      { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Workshop: Designing Nanobiosensors for Early Cancer Detection', lead: 'Prof. Dr. Yazmín Mariela Hernández Rodríguez' },
       { npt: '14:00 – 17:00', cst: '—', session: 'Heritage Visit (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
@@ -39,9 +39,9 @@ export const winterSchoolSchedule = [
     rows: [
       { npt: '07:00 – 07:30', cst: '19:15 – 19:45', session: 'Keynote Speech', lead: 'TBD' },
       { npt: '07:30 – 07:45', cst: '19:45 – 20:00', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Lecture: Decoding Cancer: Molecular Mechanisms, Biomarkers and Precision Medicine', lead: 'Dr. María del Rosario Munguía Fuentes' },
+      { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Lecture: Decoding Cancer: Molecular Mechanisms, Biomarkers and Precision Medicine', lead: 'Prof. Dr. María del Rosario Munguía Fuentes' },
       { npt: '08:45 – 09:00', cst: '21:00 – 21:15', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Workshop: From Molecular Biomarkers to Clinical Applications', lead: 'Dr. María del Rosario Munguía Fuentes' },
+      { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Workshop: From Molecular Biomarkers to Clinical Applications', lead: 'Prof. Dr. María del Rosario Munguía Fuentes' },
       { npt: '11:00 – 15:00', cst: '—', session: 'Hike (in person)', lead: 'Organising Team', isEvent: true },
     ],
   },
@@ -63,7 +63,7 @@ export const winterSchoolSchedule = [
     rows: [
       { npt: '07:00 – 07:30', cst: '19:15 – 19:45', session: 'Keynote Speech', lead: 'TBD' },
       { npt: '07:30 – 07:45', cst: '19:45 – 20:00', session: 'Short Break', lead: '', isBreak: true },
-      { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Integrated Session: Sustainable Oncology: Mexican Environmental Regulations, Waste Management and Emerging Technologies for Pollution Control', lead: 'Dr. Indira Torres Sandoval' },
+      { npt: '07:45 – 08:45', cst: '20:00 – 21:00', session: 'Integrated Session: Sustainable Oncology: Mexican Environmental Regulations, Waste Management and Emerging Technologies for Pollution Control', lead: 'Prof. Dr. Indira Torres Sandoval' },
       { npt: '08:45 – 09:00', cst: '21:00 – 21:15', session: 'Participants’ Presentations', lead: 'IEF Executive Board' },
       { npt: '09:00 – 10:00', cst: '21:15 – 22:15', session: 'Closing Ceremony', lead: 'Organising Team' },
     ],
@@ -98,10 +98,10 @@ export const institutes = {
 /* ---------- LSDTC instructors (photo: null -> initials avatar) ---------- */
 export const instructors = {
   oscar: { surname: 'Cigarroa', name: 'Prof. Dr. Oscar Eduardo Cigarroa Mayorga', photo: oscarPhoto, pos: '50% 30%', day: 1 },
-  yazmin: { surname: 'Hernández', name: 'Dr. Yazmín Mariela Hernández Rodríguez', photo: yazminPhoto, pos: '50% 40%', day: 2 },
-  maria: { surname: 'Munguía', name: 'Dr. María del Rosario Munguía Fuentes', photo: mariaPhoto, pos: '50% 35%', day: 3 },
+  yazmin: { surname: 'Hernández', name: 'Prof. Dr. Yazmín Mariela Hernández Rodríguez', photo: yazminPhoto, pos: '50% 40%', day: 2 },
+  maria: { surname: 'Munguía', name: 'Prof. Dr. María del Rosario Munguía Fuentes', photo: mariaPhoto, pos: '50% 35%', day: 3 },
   elmer: { surname: 'Millán', name: 'Dr. Elmer Joel Millán Casarrubias', photo: null, pos: '50% 50%', day: 4 },
-  indira: { surname: 'Torres', name: 'Dr. Indira Torres Sandoval', photo: indiraPhoto, pos: '50% 35%', day: 5 },
+  indira: { surname: 'Torres', name: 'Prof. Dr. Indira Torres Sandoval', photo: indiraPhoto, pos: '50% 35%', day: 5 },
 }
 
 /* ---------- Detailed Academic Programme (from the Academic Programme Proposal) ---------- */

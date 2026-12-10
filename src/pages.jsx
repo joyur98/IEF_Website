@@ -100,7 +100,7 @@ export const Home = ({ onJoin }) => (
                   'Economic',
                   'Scientific',
                   'Medical',
-                  'Legal & Ethical',
+                  'Legal & Environmental',
                   'Social',
                 ]}
               />{' '}
