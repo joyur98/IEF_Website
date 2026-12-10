@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { Home, About, Journal, Projects, Contact } from './pages.jsx'
+import { Home, About, Journal, Projects, Contact, Programme } from './pages.jsx'
 import { JoinModal } from './components.jsx'
 import logo from './assets/logo.png'
 import introLogo from './assets/intro-logo.jpg'
@@ -160,6 +160,13 @@ export default function App() {
                 {label}
               </a>
             ))}
+            <Link
+              to="/programme"
+              className={pathname === '/programme' ? 'active' : ''}
+              onClick={() => setMenuPath(null)}
+            >
+              Programme
+            </Link>
             <button
               type="button"
               className="btn btn-teal nav-cta"
@@ -178,6 +185,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home onJoin={() => setJoin(true)} />} />
           <Route path="/about" element={<About />} />
+          <Route path="/programme" element={<Programme />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
@@ -192,6 +200,7 @@ export default function App() {
           </div>
           <div className="footer-links">
             <Link to="/about">About</Link>
+            <Link to="/programme">Programme</Link>
             <Link to="/contact">Contact</Link>
           </div>
         </div>

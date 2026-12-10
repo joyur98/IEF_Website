@@ -6,14 +6,17 @@ import { registrationFormUrl, winterSchoolSchedule } from './data.js'
 
 /* ---------- Institute logo (falls back to a monogram if the image file is missing) ---------- */
 export function InstituteLogo({ inst }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return <span className="partner-monogram">{inst.short}</span>
+  // Try public/<file> first, then public/logos/<file>; respects Vite's base path.
+  const base = import.meta.env.BASE_URL || '/'
+  const files = [inst.logo, `/logos${inst.logo}`].map((p) => base + p.replace(/^\//, ''))
+  const [i, setI] = useState(0)
+  if (i >= files.length) return <span className="partner-monogram">{inst.short}</span>
   return (
     <img
       className="partner-logo contain"
-      src={inst.logo}
+      src={files[i]}
       alt={`${inst.short} logo`}
-      onError={() => setFailed(true)}
+      onError={() => setI(i + 1)}
     />
   )
 }

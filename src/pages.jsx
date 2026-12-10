@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Counter, InstituteLogo, Rotator, ScheduleTable } from './components.jsx'
-import { institutes } from './data.js'
+import { institutes, instructors, programme, programmeInfo } from './data.js'
 import logo from './assets/logo.png'
-import oscarPhoto from './assets/oscar_eduardo.jpeg'
 import balPhoto from './assets/bal_chandra.jpeg'
 
 const Subpage = ({ eyebrow, title, lead, bg = 'paper', children }) => (
@@ -225,6 +224,9 @@ export const Home = ({ onJoin }) => (
           <h2 className="section-title">Tentative Schedule</h2>
         </div>
         <ScheduleTable />
+        <p className="schedule-more reveal">
+          <Link className="btn btn-teal" to="/programme">View full session details →</Link>
+        </p>
       </div>
     </section>
 
@@ -235,19 +237,29 @@ export const Home = ({ onJoin }) => (
           <h2 className="section-title">Academic Lineup</h2>
         </div>
 
-        <div className="people-grid-2">
-          <article className="person-card reveal-scale">
-            <div className="person-avatar">
-              <img src={balPhoto} alt="Prof. Dr. Bal Chandra Luitel" style={{ objectPosition: '50% 25%' }} />
-            </div>
-            <h4>Prof. Dr. Bal Chandra Luitel</h4>
-          </article>
-          <article className="person-card reveal-scale">
-            <div className="person-avatar">
-              <img src={oscarPhoto} alt="Prof. Dr. Oscar Eduardo Cigarroa Mayorga" style={{ objectPosition: '50% 30%' }} />
-            </div>
-            <h4>Prof. Dr. Oscar Eduardo Cigarroa Mayorga</h4>
-          </article>
+        <div className="people-grid-flex">
+          {[{ surname: 'Luitel', name: 'Prof. Dr. Bal Chandra Luitel', photo: balPhoto, pos: '50% 25%' }, ...Object.values(instructors)]
+            .sort((a, b) => a.name.replace(/^(Prof\. |Dr\. )+/, '').localeCompare(b.name.replace(/^(Prof\. |Dr\. )+/, ''), 'en'))
+            .map((p) => {
+              const card = (
+                <>
+                  <div className="person-avatar">
+                    {p.photo ? (
+                      <img src={p.photo} alt={p.name} style={{ objectPosition: p.pos }} />
+                    ) : (
+                      <span>{p.name.replace('Prof. ', '').replace('Dr. ', '').split(' ').slice(0, 2).map((w) => w[0]).join('')}</span>
+                    )}
+                  </div>
+                  <h4>{p.name}</h4>
+                  {p.day && <p className="person-meta">Day {p.day} · {programme[p.day - 1].date.split(', ')[1].replace(' 2027', '')}</p>}
+                </>
+              )
+              return p.day ? (
+                <Link key={p.name} to={`/programme#day-${p.day}`} className="person-card person-link reveal-scale">{card}</Link>
+              ) : (
+                <article key={p.name} className="person-card reveal-scale">{card}</article>
+              )
+            })}
         </div>
       </div>
     </section>
@@ -439,5 +451,154 @@ export const Contact = () => {
         )}
       </div>
     </Subpage>
+  )
+}
+
+
+/* ---------- Detailed Programme page ---------- */
+function BulletList({ items }) {
+  return (
+    <ul className="prog-list">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  )
+}
+
+function SessionCard({ s }) {
+  return (
+    <article className="prog-session reveal">
+      <div className="prog-session-head">
+        <span className="prog-kind">{s.label} · {s.kind}</span>
+        <h4>{s.title}</h4>
+        <div className="prog-times">
+          <span><b>Nepal</b> {s.nepal}</span>
+          <span><b>Mexico (previous day)</b> {s.mexico}</span>
+          <span><b>{s.minutes}</b> min</span>
+        </div>
+      </div>
+      <div className="prog-block">
+        <h5>Objective</h5>
+        <p>{s.objective}</p>
+      </div>
+      <div className="prog-block">
+        <h5>{s.contentTitle}</h5>
+        <BulletList items={s.content} />
+      </div>
+      {s.references && (
+        <div className="prog-block">
+          <h5>Regulatory references</h5>
+          <BulletList items={s.references} />
+        </div>
+      )}
+      {s.practical && (
+        <div className="prog-block prog-practical">
+          <h5>{s.practical.title}</h5>
+          <p className="prog-note">{s.practical.note}</p>
+          <p><b>Objective:</b> {s.practical.objective}</p>
+          <BulletList items={s.practical.activities} />
+        </div>
+      )}
+      {s.approach && (
+        <div className="prog-block">
+          <h5>Methodological approach</h5>
+          <p>{s.approach}</p>
+        </div>
+      )}
+      {s.outcome && (
+        <div className="prog-block">
+          <h5>Expected outcome</h5>
+          <p>{s.outcome}</p>
+        </div>
+      )}
+      {s.breakdown && (
+        <div className="prog-block">
+          <h5>Session breakdown</h5>
+          <table className="prog-breakdown">
+            <thead>
+              <tr><th>Activity</th><th>Minutes</th></tr>
+            </thead>
+            <tbody>
+              {s.breakdown.map(([a, m]) => (
+                <tr key={a}><td>{a}</td><td>{m}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </article>
+  )
+}
+
+export function Programme() {
+  return (
+    <>
+      <section className="section bg-paper prog-hero">
+        <div className="container">
+          <p className="eyebrow">11–15 January 2027 · Online</p>
+          <h1 className="section-title">Detailed Academic Programme</h1>
+          <p className="text-secondary prog-lede">
+            Four lectures, four interactive workshops and one integrated session, each day led by a researcher from the
+            LSDTC and supported by a teaching assistant. Times are shown in Nepal (NPT) and Mexico (CST, the previous day).
+          </p>
+          <nav className="prog-jump" aria-label="Jump to day">
+            {programme.map((d) => (
+              <a key={d.id} href={`#${d.id}`}>
+                {d.day} · {d.date.split(', ')[1].replace(' 2027', '')}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      {programme.map((d, n) => {
+        const lead = instructors[d.lead]
+        return (
+          <section key={d.id} id={d.id} className={'section prog-day ' + (n % 2 ? 'bg-paper' : 'bg-white')}>
+            <div className="container">
+              <header className="prog-day-head reveal">
+                <div className="person-avatar prog-avatar">
+                  {lead.photo ? (
+                    <img src={lead.photo} alt={lead.name} style={{ objectPosition: lead.pos }} />
+                  ) : (
+                    <span>{lead.name.replace('Dr. ', '').split(' ').slice(0, 2).map((w) => w[0]).join('')}</span>
+                  )}
+                </div>
+                <div>
+                  <p className="eyebrow">{d.day} · {d.date}</p>
+                  <h2 className="section-title">{d.theme}</h2>
+                  <p className="prog-people">
+                    <span><b>Lead instructor:</b> {lead.name}</span>
+                    <span><b>Teaching assistant:</b> {d.assistant}</span>
+                  </p>
+                </div>
+              </header>
+              <div className="prog-sessions">
+                {d.sessions.map((s) => (
+                  <SessionCard key={s.label} s={s} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      })}
+
+      <section className="section bg-white">
+        <div className="container">
+          <div className="prog-info">
+            {programmeInfo.map(([t, body]) => (
+              <div key={t} className="reveal">
+                <h5>{t}</h5>
+                <p>{body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="prog-back reveal">
+            <Link className="editorial-link" to="/#schedule">← Back to the full schedule</Link>
+          </p>
+        </div>
+      </section>
+    </>
   )
 }
