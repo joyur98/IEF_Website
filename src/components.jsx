@@ -80,7 +80,7 @@ export function ScheduleTable() {
       : winterSchoolSchedule.filter((d) => d.day === selectedDay)
 
   return (
-    <div className="reveal">
+    <div>
       <div className="schedule-tabs" role="tablist" aria-label="Filter schedule by day">
         <button
           type="button"

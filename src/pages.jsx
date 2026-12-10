@@ -28,17 +28,6 @@ const Subpage = ({ eyebrow, title, lead, bg = 'paper', children }) => (
   </>
 )
 
-const partners = [
-  [
-    'IPN – LSDTC, Mexico',
-    'Laboratory of Systems for Diagnosis and Treatment of Cancer (LSDTC), Instituto Politécnico Nacional (IPN), Mexico. Delivers core technical sessions across all five days of the Winter School and connects participants to international cancer research.',
-  ],
-  [
-    'UNESCO Chair in Teacher Education',
-    'Based in the School of Education, Kathmandu University. Supports interdisciplinary curriculum design and connects the Winter School to an international academic network.',
-  ],
-]
-
 const postSchoolActivities = [
   {
     period: 'Feb-May 2027',
@@ -100,7 +89,7 @@ export const Home = ({ onJoin }) => (
                   'Economic',
                   'Scientific',
                   'Medical',
-                  'Legal & Environmental',
+                  'Legal & Ethical',
                   'Social',
                 ]}
               />{' '}
@@ -339,17 +328,6 @@ export const About = () => (
           Lenses, pairs this student network with international cancer researchers and policy stakeholders.
         </p>
       </div>
-    </div>
-
-    <h3 className="people-label reveal">Collaborating Partners</h3>
-    <div className="institution-grid" style={{ marginBottom: '3.5rem' }}>
-      {partners.map(([name, desc], idx) => (
-        <div className={`institution-card ${idx === 0 ? 'sage reveal-left' : 'sand reveal-right'}`} key={name}>
-          <p className="eyebrow">Partner Institution</p>
-          <h3>{name}</h3>
-          <p style={{ marginBottom: 0 }}>{desc}</p>
-        </div>
-      ))}
     </div>
   </Subpage>
 )

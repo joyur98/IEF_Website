@@ -103,12 +103,19 @@ export default function App() {
 
     const raf = requestAnimationFrame(updateReveals)
     window.addEventListener('scroll', updateReveals, { passive: true })
-    window.addEventListener('resize', updateReveals, { passive: true })
+    // Phones fire 'resize' whenever the address bar shows/hides; only react to real width changes
+    let lastWidth = window.innerWidth
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return
+      lastWidth = window.innerWidth
+      updateReveals()
+    }
+    window.addEventListener('resize', onResize, { passive: true })
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', updateReveals)
-      window.removeEventListener('resize', updateReveals)
+      window.removeEventListener('resize', onResize)
     }
   }, [pathname])
 

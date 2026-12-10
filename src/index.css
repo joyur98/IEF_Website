@@ -1705,3 +1705,15 @@ footer {
   padding: 0;
   transform: none;
 }
+
+
+/* Schedule: no sticky hover jumps on touch screens, and keep sideways swipes inside the table */
+.schedule-table-wrap {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (hover: none) {
+  .schedule-tabs button:hover {
+    transform: none;
+  }
+}
