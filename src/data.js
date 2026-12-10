@@ -4,7 +4,7 @@ import mariaPhoto from './assets/maria_del.jpeg'
 import indiraPhoto from './assets/indira_torres.jpeg'
 
 /* ---------- Registration Google Form URL (replace with your live Google Form link) ---------- */
-export const registrationFormUrl = 'https://forms.google.com/'
+export const registrationFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdw6Tj-OJyYEx-GkyxWUeOzTFWimmkDgXxXla0NQPgWyMIjnw/viewform?usp=sharing&ouid=104607720127040270089"
 
 /* ---------- Tentative Schedule (from Winter School 2027 PDF: NPT AM / CST PM previous day) ---------- */
 export const winterSchoolSchedule = [

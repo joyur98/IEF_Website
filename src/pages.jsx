@@ -132,7 +132,7 @@ export const Home = ({ onJoin }) => (
             </aside>
 
             <aside className="organizer-panel">
-              <p className="eyebrow">Academic Partner</p>
+              <p className="eyebrow">Academic Partners</p>
               <div className="partner-stack">
                 <a className="partner-button" href={institutes.ewb.url} target="_blank" rel="noreferrer">
                   <InstituteLogo inst={institutes.ewb} />
@@ -315,7 +315,6 @@ export const About = () => (
           alt="IEF logo"
           style={{ width: '160px', height: '160px', borderRadius: '50%', border: '4px solid #edf2ee', marginBottom: '1rem' }}
         />
-        <p className="person-role">Kathmandu University</p>
       </div>
       <div className="reveal-right">
         <p className="lead-copy reveal">
