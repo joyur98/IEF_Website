@@ -304,8 +304,7 @@ export const Home = ({ onJoin }) => (
 export const About = () => (
   <Subpage
     eyebrow="Interdisciplinary Exchange Forum"
-    title="About the Forum & Winter School"
-    lead="Established 17 November 2026 at Kathmandu University to expand interdisciplinary exchange across all seven schools."
+    title="About the Forum"
     bg="white"
   >
     <div className="about-grid" style={{ marginBottom: '3.5rem' }}>

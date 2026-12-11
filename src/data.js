@@ -336,7 +336,6 @@ export const programme = [
 
 export const programmeInfo = [
   ['Teaching methodology', 'Active interdisciplinary learning combines lectures, guided demonstrations, case studies, experimental data interpretation and conceptual design. Each instructor is supported by a teaching assistant. Online workshops use accessible digital tools, public or simulated datasets and worksheets, without specialized experimental infrastructure.'],
-  ['Target audience', 'Undergraduate and postgraduate students, early-career researchers and professionals interested in cancer research, biomedical engineering, nanotechnology, artificial intelligence, molecular biology and environmental sciences.'],
   ['Teaching language', 'English.'],
   ['Learning resources', 'Educational materials, selected scientific references, guided worksheets, case studies and public or simulated datasets to support the interactive learning activities.'],
 ]
