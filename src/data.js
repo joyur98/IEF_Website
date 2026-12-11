@@ -2,6 +2,7 @@ import oscarPhoto from './assets/oscar_eduardo.jpeg'
 import yazminPhoto from './assets/yazmin_mariela.jpeg'
 import mariaPhoto from './assets/maria_del.jpeg'
 import indiraPhoto from './assets/indira_torres.jpeg'
+import elmerPhoto from './assets/elmer.jpeg'
 
 /* ---------- Registration Google Form URL (replace with your live Google Form link) ---------- */
 export const registrationFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdw6Tj-OJyYEx-GkyxWUeOzTFWimmkDgXxXla0NQPgWyMIjnw/viewform?usp=sharing&ouid=104607720127040270089"
@@ -100,7 +101,7 @@ export const instructors = {
   oscar: { surname: 'Cigarroa', name: 'Prof. Dr. Oscar Eduardo Cigarroa Mayorga', photo: oscarPhoto, pos: '50% 30%', day: 1 },
   yazmin: { surname: 'Hernández', name: 'Prof. Dr. Yazmín Mariela Hernández Rodríguez', photo: yazminPhoto, pos: '50% 40%', day: 2 },
   maria: { surname: 'Munguía', name: 'Prof. Dr. María del Rosario Munguía Fuentes', photo: mariaPhoto, pos: '50% 35%', day: 3 },
-  elmer: { surname: 'Millán', name: 'Dr. Elmer Joel Millán Casarrubias', photo: null, pos: '50% 50%', day: 4 },
+  elmer: { surname: 'Millán', name: 'Dr. Elmer Joel Millán Casarrubias', photo: elmerPhoto, pos: '50% 50%', day: 4 },
   indira: { surname: 'Torres', name: 'Prof. Dr. Indira Torres Sandoval', photo: indiraPhoto, pos: '50% 35%', day: 5 },
 }
 
